@@ -9,7 +9,7 @@ import se.mickelus.tetra.module.SchematicRegistry;
 @SuppressWarnings("removal")
 @Mod(DisModuleEnchantment.MODID)
 public class DisModuleEnchantment {
-    public static final String MODID = "dis_module_enchant";
+    public static final String MODID = "dis_module_enchantment";
 
     public DisModuleEnchantment() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
