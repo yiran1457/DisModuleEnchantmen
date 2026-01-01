@@ -1,5 +1,5 @@
 {
-  "itemGroup.examplemod": "Example Mod Tab",
-  "block.examplemod.example_block": "Example Block",
-  "item.examplemod.example_item": "Example Item"
+  "tetra/schematic/dis_book_enchant.name": "DisEnchant",
+  "tetra/schematic/dis_book_enchant.description": "Remove the enchantments from the modules one by one",
+  "tetra/schematic/dis_book_enchant.slot1": "DisEnchantItem"
 }
