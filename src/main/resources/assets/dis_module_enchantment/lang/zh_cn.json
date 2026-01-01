@@ -1,0 +1,5 @@
+{
+  "tetra/schematic/dis_book_enchant.name": "祛魔",
+  "tetra/schematic/dis_book_enchant.description": "将附魔从模块上依次取下",
+  "tetra/schematic/dis_book_enchant.slot1": "祛魔用品"
+}
