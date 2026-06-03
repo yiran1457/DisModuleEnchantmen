@@ -4,10 +4,12 @@ import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraftforge.common.ToolAction;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -119,7 +121,7 @@ public class DisBlockEnchantSchematic implements UpgradeSchematic {
 
         Enchantment enchantment = getTargetEnchantment(itemStack, slot);
         if (consumeMaterials) {
-            ItemStack droppedStack = EnchantedBookItem.createForEnchantment(new EnchantmentInstance(enchantment, itemStack.getEnchantmentLevel(enchantment)));
+            ItemStack droppedStack = EnchantedBookItem.createForEnchantment(new EnchantmentInstance(enchantment, EnchantmentHelper.getTagEnchantmentLevel(enchantment, itemStack)));
 
             if (!player.getInventory().add(droppedStack)) {
                 player.drop(droppedStack, false);
@@ -165,7 +167,7 @@ public class DisBlockEnchantSchematic implements UpgradeSchematic {
             if (enchantment.isTreasureOnly()) {
                 multiplier *= 3;
             }
-            return targetStack.getEnchantmentLevel(enchantment) * multiplier;
+            return EnchantmentHelper.getTagEnchantmentLevel(enchantment, targetStack) * multiplier;
         }
         return 0;
     }

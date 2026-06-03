@@ -17,6 +17,8 @@ public class DisModuleEnchantment {
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
-        SchematicRegistry.instance.registerSchematic(new DisBlockEnchantSchematic());
+        event.enqueueWork(()->{
+            SchematicRegistry.instance.registerSchematic(new DisBlockEnchantSchematic());
+        });
     }
 }
